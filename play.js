@@ -624,8 +624,18 @@
   if (WL.addReplay) WL.addReplay(); // the sealed card may already be up (restored after a reload)
   // the "Crypt sealed" card: while Tier 3 is still to clear (application already open) it offers to resume the hunt
   const runLeft = () => { const g = WL.savedGame && WL.savedGame(); return !!(g && g.unlocked && TIERS[g.tier] && !(g.tier === TIERS.length - 1 && (g.caught || []).length >= COUNT)); };
-  WL.resumeInfo = () => runLeft() ? { title: 'Application open', text: 'Tier 3 is still waiting: catch all 8 for a guaranteed spot (GTD).', btn: 'Continue to Tier 3' } : null;
-  WL.resume = () => { fun = false; restoreRun(); };
+  // GTD is earned only by clearing Tier 3; the result line kept with the application is the backup if the game save was lost
+  const gtd = () => { const g = WL.savedGame && WL.savedGame(); return /All 3 tiers cleared/.test((WL.huntText && WL.huntText()) || '') || !!(g && g.unlocked && g.tier === TIERS.length - 1 && (g.caught || []).length >= COUNT); };
+  WL.resumeInfo = () => {
+    if (gtd()) return null;
+    const g = WL.savedGame && WL.savedGame(), t2 = !runLeft() || g.tier < 2;
+    return { title: 'Application open', text: (t2 ? 'Finish Tier 2, then catch all 8 in Tier 3' : 'Tier 3 is still waiting: catch all 8') + ' for a guaranteed spot (GTD).', btn: t2 ? 'Continue Tier 2' : 'Continue to Tier 3' };
+  };
+  WL.resume = () => {
+    fun = false;
+    if (runLeft()) return restoreRun();
+    picked = unlocked = true; startHunt(); startTier(1, true); // the run was lost: the application is open, so carry on from Tier 2
+  };
   if (WL.refreshLock) WL.refreshLock();
   requestAnimationFrame(() => { restoreRun(); requestAnimationFrame(frame); });
   function restoreRun() {
