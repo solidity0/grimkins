@@ -118,6 +118,11 @@
     .gk-end>:first-child{margin-top:auto}.gk-end>:last-child{margin-bottom:auto}
     @media (max-width:600px){.gk-end{gap:10px;padding:14px 12px}.gk-end .muted{font-size:14px;line-height:1.4;margin:0}.gk-end .big{margin:0}}
     .gk-end .muted{max-width:46ch}
+    /* the card's content sits in the middle (still scrolls when taller than the stage); text breaks evenly */
+    .gk-end>:first-child{margin-top:auto}.gk-end>:last-child{margin-bottom:auto}
+    .gk-end .big{text-wrap:balance}.gk-end .muted,.gk-prize-card{text-wrap:pretty}
+    @media (max-width:460px){.gk-hud .gk-prize{display:none}} /* no room in the phone HUD: the start and pause cards show the spot */
+    @media (max-width:600px){.gk-end .gk-prize-card b{display:table;margin:0 auto 8px}.gk-end .gk-prize-card{margin-top:4px}}
     .gk-tiers{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
     .gk-tag{font-size:10px;letter-spacing:.08em;background:var(--accent);color:#fff;border-radius:999px;padding:2px 6px;margin-left:4px}
     .gk-prize{color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:2px 7px;font-size:.82em;letter-spacing:.06em}.gk-prize:empty{display:none}
