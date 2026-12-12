@@ -473,8 +473,8 @@
     ['FCFS spot', 'Catch 7 here to open your application: first come, first served, with a 70% chance to mint at GTD.'],
     ['GTD spot', 'Catch all 8 here for a guaranteed spot (GTD).']];
   const TAGS = ['', 'FCFS', 'GTD'];
-  const tierList = (i) => '<ul class="gk-tiers">' + TIERS.map((P, j) => '<li class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '">Tier ' + (j + 1) + ' · ' + P.name + (TAGS[j] && !fun ? ' <b class="gk-tag">' + TAGS[j] + '</b>' : '') + '</li>').join('') + '</ul>';
-  const spotCard = (i) => fun ? '<p class="gk-prize-card"><b>Just for fun</b> No spot at stake: your application is untouched.</p>' : '<p class="gk-prize-card"><b>' + SPOTS[i][0] + '</b> ' + SPOTS[i][1] + '</p>';
+  const tierList = (i) => '<ul class="gk-tiers">' + TIERS.map((P, j) => '<li class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '">Tier ' + (j + 1) + ' · ' + P.name + (TAGS[j] ? ' <b class="gk-tag">' + TAGS[j] + '</b>' : '') + '</li>').join('') + '</ul>';
+  const spotCard = (i) => fun ? '<p class="gk-prize-card"><b>Just for fun</b> No spot at stake: your application is untouched. (In a real run, Tier 2 earns FCFS and Tier 3 earns GTD.)</p>' : (i === 1 && unlocked ? '<p class="gk-prize-card"><b>FCFS spot earned</b> Your application is open. Catch all 8 to reach Tier 3, where you can earn GTD.</p>' : '<p class="gk-prize-card"><b>' + SPOTS[i][0] + '</b> ' + SPOTS[i][1] + '</p>');
 
   function go(b) {
     if (BOT) { b.innerHTML = '<p class="big">No bots in the crypt</p><p class="muted">This browser is being driven by automation software. Open the page in a normal browser to hunt.</p>'; return; }
@@ -647,6 +647,7 @@
     const g = WL.savedGame && WL.savedGame(), t2 = !runLeft() || g.tier < 2;
     return { title: 'Application open', text: (t2 ? 'Finish Tier 2, then catch all 8 in Tier 3' : 'Tier 3 is still waiting: catch all 8') + ' for a guaranteed spot (GTD).', btn: t2 ? 'Continue Tier 2' : 'Continue to Tier 3' };
   };
+  WL.autoResume = true; // like Oddlings: applied but no GTD yet means straight back into the hunt, no card
   WL.resume = () => {
     fun = false;
     if (runLeft()) return restoreRun();
@@ -657,11 +658,12 @@
   function restoreRun() {
     let g = WL.savedGame && WL.savedGame();
     let ok = false;
-    if (WL.locked) { // passed already: carry on a for-fun run if one was going
+    if (WL.locked) { // passed already: carry on a for-fun run if one was going (only once GTD is earned)
       g = null;
+      if (!gtd()) { try { localStorage.removeItem(FUN_KEY); } catch (e) { /* */ } }
       try { g = JSON.parse(localStorage.getItem(FUN_KEY) || 'null'); } catch (e) { /* broken save */ }
       if (g && g.tier === 0 && Date.now() - (g.at || 0) > 3 * 3600 * 1000) { g = null; localStorage.removeItem(FUN_KEY); } // stale for-fun run: stay sealed
-      if (g && WL.unseal) { WL.unseal(); fun = true; } else g = null;
+      if (g && gtd() && WL.unseal) { WL.unseal(); fun = true; } else g = null;
     }
     // a Tier 1 run left alone for 3 hours starts afresh (later tiers are kept)
     if (g && g.tier === 0 && Date.now() - (g.at || 0) > 3 * 3600 * 1000) g = null;
