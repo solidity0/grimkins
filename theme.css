@@ -112,3 +112,10 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 16px #9dff3
   .dc-top svg{width:15px;height:15px}
 }
 .toast{border-radius:16px;padding:10px 18px}
+
+/* trait drop-down: a glowing neon sign pill that flickers on, green on purple night */
+.tv-sum{background:color-mix(in srgb,var(--accent-2) 16%,#0b0812);color:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:12px 20px;font:700 18px/1 Fredoka,sans-serif;text-shadow:0 0 10px var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 0 10px color-mix(in srgb,var(--accent) 25%,transparent)}
+.tv-sum-n{color:#e9e3f5;text-shadow:none;background:var(--accent-2);padding:4px 10px;border-radius:999px;font-size:12px;opacity:1}
+.tv-sum::after{border-color:var(--accent);filter:drop-shadow(0 0 4px var(--accent))}
+.tv-more[open]>.tv-sum{animation:gkflick .5s steps(4)}
+@keyframes gkflick{0%{opacity:.4}25%{opacity:1}50%{opacity:.6}100%{opacity:1}}
