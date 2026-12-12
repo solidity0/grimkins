@@ -40,7 +40,7 @@
   const coarse = matchMedia('(hover: none) and (pointer: coarse)').matches && !matchMedia('(any-hover: hover)').matches
     && Math.min(screen.width, screen.height) < 900;
   let crew = [], caught = new Set(), tier = 0, kins = [], bats = [], rats = [], pt = null, prevPt = null, bv = { x: 0, y: 0 };
-  let tierMs = 0, lastCatchMs = 0, ease = 0, unlocked = false, picked = false, fun = false, t2fails = 0;
+  let tierMs = 0, lastCatchMs = 0, ease = 0, triedMs = 0, unlocked = false, picked = false, fun = false, t2fails = 0;
   let playing = false, battery = 0, last = 0, cell = 1, boost = null, boosts = 0, next = 1 + (rnd() % 5000);
   const T = () => TIERS[tier];
   // on the last battery of a tier, spare cells turn up in the dark: at 50% charge and at 20%. Shine on one to grab +25%
@@ -332,7 +332,7 @@
       }
       tx = k.wx || 0; ty = k.wy || 0;
     }
-    if (lit) k.hold += dt; else k.hold = Math.max(0, k.hold - dt * P.decay);
+    if (lit) { k.hold += dt; triedMs += dt; } else k.hold = Math.max(0, k.hold - dt * P.decay);
     const mul = (tired ? P.restMul : 1) * sc;
     // easy ones turn lazily (easy to follow); difficult ones change direction almost instantly
     const a = Math.min(1, dt / P.agility);
@@ -357,8 +357,11 @@
     prevPt = pt ? { x: pt.x, y: pt.y } : null;
     if (playing) {
       tierMs += dt;
+      // help only players who are really trying: at least 1.5s of light on a GRIMKIN in that stretch. Waiting it out
+      // on purpose (to make the tier easier) no longer works.
       if (ease < 2 && tierMs <= 14000 + 50 && tierMs - lastCatchMs >= 7000) {
-        ease++; lastCatchMs = tierMs; toast('They are getting careless. A little easier now.');
+        if (triedMs >= 1500) { ease++; toast('They are getting careless. A little easier now.'); }
+        lastCatchMs = tierMs; triedMs = 0;
       }
       const P = eased(ramp(T())), sc = scale();
       battery -= dt;
@@ -404,7 +407,7 @@
     sfx('squeak', { vol: 0.2 }); sfx('pop', { vol: 0.18 });
     k.got = true; caught.add(k.index); k.ring.remove(); k.el.classList.add('got');
     dark.after(k.el); // caught ones stay lit above the dark
-    lastCatchMs = tierMs;
+    lastCatchMs = tierMs; triedMs = 0;
     hud(); report(); save();
     const left = kins.filter((x) => !x.got).length;
     if (!fun && tier === 1 && caught.size === 7 && !unlocked && left) { unlocked = true; openApplication(); return; }
@@ -528,7 +531,7 @@
     tier = i; playing = false; pt = null; showPt(null);
     scene.querySelectorAll('.gk-end, .gk-kin').forEach((n) => n.remove()); eyes.innerHTML = '';
     const P = T(), mine = crew; // every tier is a hunt for all 8
-    caught = new Set(); tierMs = 0; lastCatchMs = 0; ease = 0;
+    caught = new Set(); tierMs = 0; lastCatchMs = 0; ease = 0; triedMs = 0;
     battery = P.battery; cell = 1; boost = null; boosts = 0; kins = []; bats = []; rats = [];
     for (const h of mine) {
       const k = el('div', 'gk-kin'); const img = el('img'); img.alt = ''; img.src = svgUrl(h.p.svg); k.appendChild(img);
