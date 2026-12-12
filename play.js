@@ -624,7 +624,7 @@
   if (WL.addReplay) WL.addReplay(); // the sealed card may already be up (restored after a reload)
   // the "Crypt sealed" card: while Tier 3 is still to clear (application already open) it offers to resume the hunt
   const runLeft = () => { const g = WL.savedGame && WL.savedGame(); return !!(g && g.unlocked && TIERS[g.tier] && !(g.tier === TIERS.length - 1 && (g.caught || []).length >= COUNT)); };
-  WL.resumeInfo = () => runLeft() ? { title: 'Application open', text: 'Tier 3 is still waiting: catch all 8 for a guaranteed spot (GTD).', btn: 'Resume the hunt' } : null;
+  WL.resumeInfo = () => runLeft() ? { title: 'Application open', text: 'Tier 3 is still waiting: catch all 8 for a guaranteed spot (GTD).', btn: 'Continue to Tier 3' } : null;
   WL.resume = () => { fun = false; restoreRun(); };
   if (WL.refreshLock) WL.refreshLock();
   requestAnimationFrame(() => { restoreRun(); requestAnimationFrame(frame); });
