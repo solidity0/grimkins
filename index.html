@@ -56,15 +56,12 @@
     <div class="row me-actions"><a class="btn primary" id="me-go" href="#play"></a><button class="btn ghost" type="button" id="me-out">Log out</button></div>
   </section>
 
-
   <section id="tasks" class="panel">
     <h2>Join the crew</h2>
     <p class="hint">Three steps to get on the list.</p>
     <ol class="reqs" id="reqs"></ol>
     <p class="fine reqs-note" id="reqs-note"></p>
   </section>
-
-
   <section id="play" class="panel">
     <h2>Hunt after dark</h2>
     <p class="hint" id="play-hint"><span class="ph">Catch all 8 Grimkins in each of 3 tiers.</span><span class="ph"><b>Tier 1 · Easy:</b> slow, straight lines.</span><span class="ph"><b>Tier 2 · Hard:</b> swerve, dodge your beam, double back.</span><span class="ph"><b>Tier 3 · Difficult:</b> dart, read your beam, avoid walls, tire after sprints.</span><span class="ph">Every catch makes the remaining Grimkins in that tier harder to catch. Hold your light on each one until its ring fills.</span><span class="ph">Watch out for bats and rats. They have red eyes too, and they’ll drain your battery.</span><span class="ph">Each tier comes with 3 batteries. Catch 7 Grimkins in Tier 2 to unlock your application, but keep hunting if you want to clear Tier 3.</span><span class="ph">Struggling early in a tier? They ease off a little.</span><span class="ph"><b>Tier 2 reward:</b> FCFS, 70% chance to mint at GTD.</span><span class="ph"><b>Tier 3 reward:</b> clear all 8 for GTD.</span><span class="ph"><b>Tips:</b> don’t sweep your light around, they read where it’s heading. Let one sprint, and when it runs out of breath and slows, hold the light on it. Stay away from the walls (they avoid them) and keep the light off bats and rats. On your last battery, grab the green battery boosts.</span></p>
@@ -83,12 +80,11 @@
         <p class="fine">Tap the picture to see its traits. A preview from the real <span class="c-name">Grimkins</span> generator. It isn't the final mint.</p>
         <div class="row">
           <button class="btn" id="save-png" type="button">Save image</button>
-          <button class="btn ghost" id="replay" type="button">Play again</button>
+          <button class="btn ghost" id="replay" type="button" hidden>Play again</button>
         </div>
       </div>
     </div>
   </section>
-
 
   <section id="apply" class="panel locked" hidden>
     <h2>Join the crew</h2>
@@ -102,13 +98,11 @@
         <input name="x" id="f-x" autocomplete="off" spellcheck="false" placeholder="@yourhandle" required>
         <small class="err" data-for="x"></small>
       </label>
-
       <label>Discord username
         <input name="discord" id="f-discord" autocomplete="off" spellcheck="false" placeholder="yourname" required>
         <span class="dc-field" id="dc-field" hidden></span>
         <small class="err" data-for="discord"></small>
       </label>
-
       <label><span id="q-label">Why do you want a Grimkin?</span>
         <textarea name="answer" id="f-answer" rows="3" maxlength="500" required></textarea>
         <small class="err" data-for="answer"></small>
@@ -134,6 +128,5 @@
 <script src="app.js?v=ae8f0050"></script>
 <script src="music.js?v=1ebedbf4"></script>
 <script src="hero.js?v=688cba58"></script>
-<script src="play.js?v=de0b3755"></script>
-</body>
+<script src="play.js?v=de0b3755"></script></body>
 </html>
