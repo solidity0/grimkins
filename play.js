@@ -119,6 +119,9 @@
     @media (max-width:600px){.gk-end{gap:10px;padding:14px 12px}.gk-end .muted{font-size:14px;line-height:1.4;margin:0}.gk-end .big{margin:0}}
     .gk-end .muted{max-width:46ch}
     .gk-tiers{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
+    .gk-tag{font-size:10px;letter-spacing:.08em;background:var(--accent);color:#fff;border-radius:999px;padding:2px 6px;margin-left:4px}
+    .gk-prize{color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:2px 7px;font-size:.82em;letter-spacing:.06em}.gk-prize:empty{display:none}
+    .gk-prize-card{margin:10px auto 0;max-width:34em;font-size:14px;color:#cfc8bd}.gk-prize-card b{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
     .gk-tiers li{border:1px solid #ffffff2a;border-radius:999px;padding:6px 11px;font:600 13px/1 Fredoka,system-ui,sans-serif;color:#cfc8bd}
     .gk-tiers li.on{border-color:var(--accent);color:var(--accent)}.gk-tiers li.ok{color:#cfc8bd88;text-decoration:line-through}
     .gk-pick{display:grid;grid-template-columns:repeat(4,minmax(0,110px));gap:10px}
@@ -132,7 +135,7 @@
     '<div class="gk-hud"><span class="gk-count"></span><span class="gk-tier"></span><span class="gk-batw"><span class="gk-pips"></span><span class="gk-bat"><b></b></span></span></div>';
   stage.appendChild(scene);
   const layer = scene.querySelector('.gk-layer'), dark = scene.querySelector('.gk-dark'), eyes = scene.querySelector('.gk-eyes'),
-    off = scene.querySelector('.gk-off'), count = scene.querySelector('.gk-count'), tierEl = scene.querySelector('.gk-tier'),
+    off = scene.querySelector('.gk-off'), count = scene.querySelector('.gk-count'), tierEl = scene.querySelector('.gk-tier'), prizeEl = el('b', 'gk-prize'),
     pips = scene.querySelector('.gk-pips'), bat = scene.querySelector('.gk-bat'), batFill = bat.querySelector('b');
   const W = () => scene.clientWidth, H = () => scene.clientHeight;
   const scale = () => Math.max(0.7, Math.min(1.3, Math.min(W(), H()) / 480));
@@ -248,6 +251,8 @@
   function hud() {
     count.textContent = 'Caught ' + caught.size + ' / ' + COUNT;
     tierEl.textContent = 'Tier ' + (tier + 1) + ' · ' + T().name;
+    prizeEl.textContent = fun ? '' : SPOTS[tier][0];
+    if (prizeEl.textContent) tierEl.append(' ', prizeEl);
     pips.innerHTML = ''; for (let i = 1; i <= BATTERIES; i++) { const p = el('i'); if (i < cell) p.className = 'dead'; pips.appendChild(p); }
     const pct = Math.max(0, battery / T().battery);
     batFill.style.width = pct * 100 + '%'; bat.classList.toggle('low', pct < 0.25);
@@ -458,7 +463,13 @@
     if (t && t.dataset.tap && Date.now() - t.dataset.tap < 800) { e.stopPropagation(); e.preventDefault(); }
   }, true);
   function end(html) { scene.querySelectorAll('.gk-end').forEach((n) => n.remove()); const b = el('div', 'gk-end', html); scene.appendChild(b); return b; }
-  const tierList = (i) => '<ul class="gk-tiers">' + TIERS.map((P, j) => '<li class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '">Tier ' + (j + 1) + ' · ' + P.name + '</li>').join('') + '</ul>';
+  // the spot each tier is worth: Tier 2 opens the application (FCFS), Tier 3 earns GTD
+  const SPOTS = [['No spot yet', 'Clear this tier to unlock Tier 2.'],
+    ['FCFS spot', 'Catch 7 here to open your application: first come, first served, with a 70% chance to mint at GTD.'],
+    ['GTD spot', 'Catch all 8 here for a guaranteed spot (GTD).']];
+  const TAGS = ['', 'FCFS', 'GTD'];
+  const tierList = (i) => '<ul class="gk-tiers">' + TIERS.map((P, j) => '<li class="' + (j < i ? 'ok' : j === i ? 'on' : '') + '">Tier ' + (j + 1) + ' · ' + P.name + (TAGS[j] && !fun ? ' <b class="gk-tag">' + TAGS[j] + '</b>' : '') + '</li>').join('') + '</ul>';
+  const spotCard = (i) => fun ? '<p class="gk-prize-card"><b>Just for fun</b> No spot at stake: your application is untouched.</p>' : '<p class="gk-prize-card"><b>' + SPOTS[i][0] + '</b> ' + SPOTS[i][1] + '</p>';
 
   function go(b) {
     if (BOT) { b.innerHTML = '<p class="big">No bots in the crypt</p><p class="muted">This browser is being driven by automation software. Open the page in a normal browser to hunt.</p>'; return; }
@@ -469,7 +480,7 @@
     if (!playing) { exitFull(); return; }
     playing = false; pt = null; showPt(null); exitFull(); hud();
     const b = end('<p class="big">Paused</p><p class="muted"></p><button class="btn primary" type="button">Resume the hunt</button>');
-    b.querySelector('.muted').textContent = 'Tier ' + (tier + 1) + ' · ' + T().name + '. Caught ' + caught.size + ' of ' + COUNT + '.';
+    b.querySelector('.muted').textContent = 'Tier ' + (tier + 1) + ' · ' + T().name + (fun ? '' : ' · playing for ' + SPOTS[tier][0]) + '. Caught ' + caught.size + ' of ' + COUNT + '.';
     b.querySelector('button').onclick = () => go(b);
   }
 
@@ -570,7 +581,7 @@
         + '<p class="muted"><b>Tier ' + (i + 1) + ' · ' + P.name + ':</b> all 8 are back out. ' + P.blurb + '</p>'
         + '<p class="muted">Fresh batteries.' + (i ? ' Tiers cleared: ' + i + ' of ' + TIERS.length + '.' : '') + '</p><button class="btn primary" type="button">Start Tier ' + (i + 1) + '</button>';
     }
-    const b = end(html);
+    const b = end(html.replace('</ul>', '</ul>' + spotCard(i)));
     b.querySelector('button').onclick = () => go(b);
     if (i > 0 && !retry) sfx('charge', { vol: 0.14 });
   }
