@@ -1,6 +1,6 @@
 // Site settings. Edit this file to rename the collection or connect the Google Sheet (see SETUP.md).
 window.SITE = {
-  name: "GRIMKIN",
+  name: "Grimkins",
   slug: "grimkin",
   // Google Apps Script web app URL (SETUP.md). Until it's set, the form says applications open soon.
   sheetEndpoint: 'https://script.google.com/macros/s/AKfycbyaqUMn_eRMLBK-uddU-yomUDcI65u_SPMsKo_NhDAv6qWgk4LagWSE8aCOYUhtiw0/exec',
@@ -15,7 +15,7 @@ window.SITE = {
   discordServerId: '',
   // optional: when the list comes out, shown to players who applied, e.g. 'Dec 20'
   resultsDate: '',
-  question: "Why do you want a GRIMKIN?",
+  question: "Why do you want a Grimkin?",
   // ---- the 3-step panel (SETUP.md step 3). The backend reads this file too, so the checks can't be skipped. ----
   // your collection's X account applicants must follow, e.g. 'grimkinnft'
   xHandle: '',

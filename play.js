@@ -426,7 +426,7 @@
   // Tier 2 with 7 caught: the application opens. Pick one of the caught ones, then keep hunting or go apply
   function openApplication() {
     playing = false; pt = null; showPt(null); exitFull(); hud(); sfx('charge', { vol: 0.16 });
-    const b = end('<p class="big">Application unlocked!</p><p class="muted">7 caught in Tier 2. Applying from Tier 2 is first come, first served, with a 70% chance to mint at GTD. Tap the GRIMKIN that comes home with you, then apply now or keep hunting.</p><div class="gk-pick"></div>');
+    const b = end('<p class="big">Application unlocked!</p><p class="muted">7 caught in Tier 2. Applying from Tier 2 is first come, first served, with a 70% chance to mint at GTD. Tap the Grimkin that comes home with you, then apply now or keep hunting.</p><div class="gk-pick"></div>');
     const pick = b.querySelector('.gk-pick');
     crew.filter((h) => caught.has(h.index)).forEach((h) => {
       const btn = el('button'); btn.type = 'button'; btn.setAttribute('aria-label', G.characterName(h.index, seed));
