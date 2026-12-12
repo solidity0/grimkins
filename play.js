@@ -584,7 +584,8 @@
       try { localStorage.setItem(FUN_KEY, JSON.stringify({ seed, crew: crew.map((h) => h.index), tier, caught: [...caught], cell, battery: Math.max(0, Math.round(battery)), ease, t2fails, unlocked: true, at: Date.now() })); } catch (e) { /* storage full */ }
       return;
     }
-    if (!WL.saveGame) return;
+    // while the sealed card is up, the hunt behind it is only scenery: never let it overwrite the player's real run
+    if (!WL.saveGame || WL.locked) return;
     WL.saveGame({ seed, crew: crew.map((h) => h.index), tier, caught: [...caught], cell, battery: Math.max(0, Math.round(battery)), unlocked: picked, ease, t2fails });
   }
   addEventListener('pagehide', save);
@@ -621,7 +622,13 @@
   WL.onReplay = startHunt;
   WL.playForFun = () => { fun = true; startHunt(); };
   if (WL.addReplay) WL.addReplay(); // the sealed card may already be up (restored after a reload)
-  requestAnimationFrame(() => {
+  // the "Crypt sealed" card: while Tier 3 is still to clear (application already open) it offers to resume the hunt
+  const runLeft = () => { const g = WL.savedGame && WL.savedGame(); return !!(g && g.unlocked && TIERS[g.tier] && !(g.tier === TIERS.length - 1 && (g.caught || []).length >= COUNT)); };
+  WL.resumeInfo = () => runLeft() ? { title: 'Application open', text: 'Tier 3 is still waiting: catch all 8 for a guaranteed spot (GTD).', btn: 'Resume the hunt' } : null;
+  WL.resume = () => { fun = false; restoreRun(); };
+  if (WL.refreshLock) WL.refreshLock();
+  requestAnimationFrame(() => { restoreRun(); requestAnimationFrame(frame); });
+  function restoreRun() {
     let g = WL.savedGame && WL.savedGame();
     let ok = false;
     if (WL.locked) { // passed already: carry on a for-fun run if one was going
@@ -645,6 +652,5 @@
     }
     if (!ok && fun) localStorage.removeItem(FUN_KEY); // broken fun save: start a fresh for-fun run
     if (!ok) startHunt();
-    requestAnimationFrame(frame);
-  });
+  }
 })();
