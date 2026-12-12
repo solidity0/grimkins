@@ -124,9 +124,9 @@
     @media (max-width:460px){.gk-hud .gk-prize{display:none}} /* no room in the phone HUD: the start and pause cards show the spot */
     @media (max-width:600px){.gk-end .gk-prize-card b{display:table;margin:0 auto 8px}.gk-end .gk-prize-card{margin-top:4px}}
     .gk-tiers{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
-    .gk-tag{font-size:10px;letter-spacing:.08em;background:var(--accent);color:#fff;border-radius:999px;padding:2px 6px;margin-left:4px}
+    .gk-tag{font-size:10px;letter-spacing:.08em;background:var(--accent);color:#0b0812;border-radius:999px;padding:2px 6px;margin-left:4px}
     .gk-prize{color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:2px 7px;font-size:.82em;letter-spacing:.06em}.gk-prize:empty{display:none}
-    .gk-prize-card{margin:10px auto 0;max-width:34em;font-size:14px;color:#cfc8bd}.gk-prize-card b{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;margin-right:6px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+    .gk-prize-card{margin:10px auto 0;max-width:34em;font-size:14px;color:#cfc8bd}.gk-prize-card b{display:inline-block;background:var(--accent);color:#0b0812;border-radius:999px;padding:3px 10px;margin-right:6px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
     .gk-tiers li{border:1px solid #ffffff2a;border-radius:999px;padding:6px 11px;font:600 13px/1 Fredoka,system-ui,sans-serif;color:#cfc8bd}
     .gk-tiers li.on{border-color:var(--accent);color:var(--accent)}.gk-tiers li.ok{color:#cfc8bd88;text-decoration:line-through}
     .gk-pick{display:grid;grid-template-columns:repeat(4,minmax(0,110px));gap:10px}
